@@ -133,7 +133,7 @@ axiosInstance.interceptors.request.use(
 export default axiosInstance;
 ```
 
-### Example of API Request with Token
+#### Example of API Request with Token
 
 The `useCallback()` is not necessary in for all implementations.
 
@@ -157,4 +157,44 @@ import axiosInstance from './axios';
       setLoading(false);
     })
   }, [currentPage, pageSize, sortingField, order, showErrorToast]);
+```
+
+### Securing Routes with [withAuth.tsx](https://github.com/G1-T3/g1-t3/blob/dd78038fd2734307d0355ba2c3bdb62e192dc919/frontend/hooks/withAuth.tsx)
+The `withAuth` higher-order component (HOC) secures routes by wrapping a component and checking if the user is authenticated. If not, it redirects the user to the login page. Optionally, it can check if the user has a specific role before rendering the component.
+
+Example usage:
+```tsx
+import withAuth from "@/hooks/withAuth";
+import { UserRole } from "@/models/user-role";
+
+const AdminDashboard: React.FC = () => {
+  // Component logic here
+};
+
+export default withAuth(AdminDashboard, UserRole.ADMIN);
+```
+
+### Retrieving the Logged-in User with [useAuth.tsx](https://github.com/G1-T3/g1-t3/blob/dd78038fd2734307d0355ba2c3bdb62e192dc919/frontend/hooks/useAuth.tsx)
+The `useAuth` hook provides the current user's authentication state and user details. It is used to access the logged-in user's information and handle authentication in components.
+
+Example usage:
+```tsx
+import { useAuth } from "@/hooks/useAuth";
+
+const UserProfile: React.FC = () => {
+  const { user, isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) {
+    return <div>Please log in to view your profile.</div>;
+  }
+
+  return (
+    <div>
+      <h1>{user?.username}'s Profile</h1>
+      <p>Email: {user?.email}</p>
+    </div>
+  );
+};
+
+export default UserProfile;
 ```
