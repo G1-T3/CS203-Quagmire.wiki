@@ -1,5 +1,3 @@
-# Authentication and Authorization
-
 This document outlines the authentication and authorization processes implemented in the G1-T3 project, including how to send API requests with tokens and exclude specific endpoints from requiring authentication.
 
 ## Backend
