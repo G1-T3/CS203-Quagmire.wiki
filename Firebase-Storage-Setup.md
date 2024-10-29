@@ -27,9 +27,11 @@
 > [!IMPORTANT]  
 > DO NOT push your private key onto git!
 
-1. Place the JSON file into `backend\.firebase`
+1. Create a folder called `.firebase` in `backend`
 
-2. Navigate to `backend\src\main\resources\application.yml` and update `firebase.credentials.path` with your file name
+2. Place the JSON file into `backend\.firebase`
+
+3. Navigate to `backend\src\main\resources\application.yml` and update `firebase.credentials.path` with your file name
 
     ```yaml
     firebase:
@@ -39,7 +41,7 @@
             url: 'https://firebasestorage.googleapis.com/v0/b'
             bucket: 'quagmire-smu.appspot.com'
     ```
-3. Ensure that you are able to build and run the backend.
+4. Ensure that you are able to build and run the backend.
 
 ## Using `FileStorageService.java` for file uploads
 
