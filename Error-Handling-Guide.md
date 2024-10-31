@@ -1,5 +1,3 @@
-# Error Handling Guide
-
 This guide outlines our application's error handling conventions and explains how to implement new error types for both backend and frontend.
 
 ## Table of Contents
