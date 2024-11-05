@@ -74,7 +74,7 @@ export enum ErrorCode {
 
 ### Error Mappings
 
-Error messages are defined in `errorMappings.ts`:
+Error messages are defined in `utils/errorMappings.ts`:
 
 ```typescript
 export const errorCodeMappings: Record<ErrorCode, ErrorMapping> = {
